@@ -1,5 +1,5 @@
 
-from pilhas.pilha import Pilha
+from pilha import Pilha
 from time import sleep
 from enum import Enum
 import random
