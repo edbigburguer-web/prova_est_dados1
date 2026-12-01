@@ -1,6 +1,6 @@
 
-from fila.fila import Fila
-from arrays.lista import Lista
+from fila import Fila
+from lista import Lista
 from enum import IntEnum
 import random
 
@@ -27,7 +27,6 @@ def banco():
     tempo_final = 14400
     fila_clientes = Fila()
     caixas = Lista(3)
-
     for _ in range(caixas.capacidade):
         caixas.adicionar(0)
 
@@ -47,23 +46,24 @@ def banco():
 
                 tempo_espera += (tempo_atual - horario_chegada) / 60
 
-                caixas.alterar(caixa, transacao())
+                caixas.remover(caixa)
+                caixas.inserir(caixa, transacao())
 
                 total_clientes += 1
 
         for caixa in range(caixas.capacidade):
-            if caixas.obter(caixa) > 0:
-                caixas.alterar(
-                    caixa,
-                    caixas.obter(caixa) - 1
-                )
+            tempo_restante = caixas.obter(caixa)
+            
+            if tempo_restante > 0:
+                tempo_restante -= 1
+
+                caixas.remover(caixa)
+                caixas.inserir(caixa, tempo_restante)
 
         tempo_atual += 1
 
     espera_media = tempo_espera / total_clientes if total_clientes > 0 else 0
-
     tempo_adicional = (tempo_atual - tempo_final) / 60
-
     return total_clientes, espera_media, tempo_adicional
 
 
