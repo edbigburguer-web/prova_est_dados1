@@ -18,10 +18,10 @@ def cria():
     labirinto = [[Marca.LIVRE for _ in range(tamanho)] for _ in range(tamanho)]
 
     for linha in range(tamanho):
-        labirinto[0][linha] = Marca.PAREDE
-        labirinto[tamanho-1][linha] = Marca.PAREDE
-        labirinto[linha][0] = Marca.PAREDE
-        labirinto[linha][tamanho-1] = Marca.PAREDE
+        labirinto[0][linha] = Marca.PAREDE          #cima
+        labirinto[tamanho-1][linha] = Marca.PAREDE  #baixo
+        labirinto[linha][0] = Marca.PAREDE          #esquerda
+        labirinto[linha][tamanho-1] = Marca.PAREDE  #direita
 
     for linha in range(1, tamanho - 1):
         for coluna in range(1, tamanho - 1):
@@ -55,29 +55,28 @@ def exibe(linha_rato, coluna_rato, labirinto):
 
 def sai(labirinto):
     tamanho = len(labirinto)
-    linha = 1
-    coluna = 1
+    linha = coluna = 1
     pilha = Pilha()
 
     while True:
         labirinto[linha][coluna] = Marca.VISITADO
 
-        # Verifica se pode andar para a direita
+        #para a direita
         if labirinto[linha][coluna + 1] == Marca.LIVRE:
             pilha.empilhar((linha, coluna))
             coluna += 1
 
-        # Verifica se pode andar para baixo
+        #para baixo
         elif labirinto[linha + 1][coluna] == Marca.LIVRE:
             pilha.empilhar((linha, coluna))
             linha += 1
 
-        # Verifica se pode andar para a esquerda
+        #esquerda
         elif labirinto[linha][coluna - 1] == Marca.LIVRE:
             pilha.empilhar((linha, coluna))
             coluna -= 1
 
-        # Verifica se pode andar para cima
+        #cima
         elif labirinto[linha - 1][coluna] == Marca.LIVRE:
             pilha.empilhar((linha, coluna))
             linha -= 1
@@ -100,11 +99,10 @@ if __name__ == "__main__":
         labirinto = cria()
 
         if sai(labirinto):
-            print("\nSaída encontrada!")
+            print("Saída encontrada!")
         else:
-            print("\nSem saída!")
+            print("Sem saída!")
 
-        continuar = input("[press] - Continue\n[0] - Sair\n")
-
-        if continuar == '0':
+        continuar = input("Outra vez? [s/n]")
+        if continuar == 'n':
             break
